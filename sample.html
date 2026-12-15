@@ -1,0 +1,201 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <link rel="stylesheet" href="style.css">
+          <title>The Boys | Sites</title>
+      </head>
+
+      <body>
+    
+
+
+
+          
+          <!-- HEADERS -->
+  <div class="top_border">
+      <p class="The_boys">THE BOYS</p>
+    <h1 class="HEADER">SITES</h1>
+
+  </div>
+
+
+
+  <!-- CATTEGORIES -->
+
+
+  <div class="filters">
+    <select id="cat">
+      <option value="all">All categories</option>
+      <option>Entertainment</option>
+      <option>IT Learning & Education</option>
+      <option>Technology News & Information</option>
+      <option>Programming & Development</option>
+      <option>Cyber Security</option>
+    </select>
+
+    
+    <select id="reg">
+    <option Value="all"> World wide</option>
+    <option> Asia </option>
+    <option> Europe </option>
+  </select>
+
+
+  </div>
+
+
+
+
+  <div class="content">
+    <div class="tabs">
+      <button class="tab active" data-tab="rank">Ranking</button>
+      <button class="tab" data-tab="trend">Trending</button>
+      <button class="tab" data-tab="compare">Compare</button>
+    </div>
+
+    <div class="panel" id="rank">
+      <table>
+        <thead><tr><th>Rank</th><th>Site</th><th>Category</th><th>Avg. visit</th><th>Bounce rate</th></tr></thead>
+        <tbody id="rank-body"></tbody>
+      </table>
+    </div>
+
+    <div class="panel" id="trend" hidden>
+      <table>
+        <thead><tr><th>Site</th><th>Category</th><th>Growth</th></tr></thead>
+        <tbody id="trend-body"></tbody>
+      </table>
+    </div>
+
+    <div class="panel" id="compare" hidden>
+      <table>
+        <thead><tr><th>Category</th><th>Sites</th><th>Avg. bounce rate</th></tr></thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+  <!-- SITES -->
+
+  <!-- //n:"Cool Math Games",  c:"Entertainment",url:"https://www.coolmathgames.com/",
+              //Cool math games = sya yung name ng website 
+              //c:"Entertainment" sya category name 
+              //url:"https://www.coolmathgames.com/", link ng website nayon para napipindot  -->
+            
+
+  <script>
+  const SITES = [
+
+  // ENTERTAINMENT SITES
+         
+         // 1 - PROGRAMMING & DEVELOPMENT
+
+
+    {name:"W3Schools", cat:"Programming & Development", reg:["Asia","Europe"], url:"https://www.w3schools.com⁠", visit:"00:20:00", bounce:28.4, growth:1.2},
+    {name:"MDN Web Docs",    cat:"Programming & Development", reg:["Europe","Americas","Americas"],        url:"https://developer.mozilla.org⁠",  visit:"00:18:50", bounce:23.6, growth:3.8},
+    {name:"freeCodeCamp",         cat:"Programming & Development",     reg:["Asia","Americas"],            url:"https://www.freecodecamp.org/%E2%81%A0⁠",           visit:"00:16:50", bounce:38.2, growth:9.7},
+    {name:"GeeksforGeeks",         cat:"Programming & Development",     reg:["Asia","Europe"],            url:"https://www.geeksforgeeks.org⁠",           visit:"00:15:00", bounce:38.2, growth:9.7},
+    {name:"GitHub",         cat:"Programming & Development",     reg:["Asia","Europe","Americas"],            url:"https://github.com⁠",           visit:"00:14:54", bounce:38.2, growth:9.7},
+    
+    // LAGAY PA KAYO NG MGA WEBSITE DITO NA RELATED SA IT
+    // PALITAN NYO LANG YUNG NAME, URL, AT CAT (CATEGORIES) NILA 
+      // PAG KA TAPOS NYO PALITAN TANGALIN NYO YUNG // SA UNAHAN
+  
+
+      // 2 - CYBER SECURITY`
+
+
+    {name:"Kaspersky", cat:"Cyber Security", reg:["Asia","Europe"], url:"https://www.w3schools.com⁠", visit:"00:21:00", bounce:28.4, growth:1.2},
+    {name:"Norton",    cat:"Cyber Security", reg:["Asia","Americas"],        url:"https://www.norton.com/⁠",  visit:"00:20:50", bounce:23.6, growth:3.8},
+    {name:"Cloudflare",         cat:"Cyber Security",     reg:["Asia","Europe","Americas"],            url:"https://www.cloudflare.com⁠",           visit:"00:19:00", bounce:38.2, growth:9.7},
+     {name:"OWASP",         cat:"Cyber Security",     reg:["Americas","Europe"],            url:"https://owasp.org⁠",           visit:"00:18:00", bounce:38.2, growth:9.7},
+     {name:"CISA",         cat:"Cyber Security",     reg:["Americas"],            url:"https://www.cisa.gov⁠",           visit:"00:12:00", bounce:38.2, growth:9.7},  
+      
+      //3 - IT LEARNING & EDUCATION
+      
+     {name:"Coursera", cat:"IT Learning & Education", reg:["Asia","Europe","Americas"], url:"https://www.coursera.org/courseraplus?utm_medium=sem&utm_source=bg&utm_campaign=b2c_apac_x_coursera_ftcof_courseraplus_cx_dr_bau_bg_sem_bd-ex_s2_all_m_x_24-04_x&campaignid=662798216&adgroupid=1252345061516361&device=c&keyword=coursera&matchtype=e&network=o&devicemodel=&adposition=&creativeid=78271694480296&adgroup=b2c_apac_x_coursera_cx_bau_bg_s2_x_x_br-ex_x_hyb_x_x_courseraplus_x&querystring=coursera&targetid=kwd-78271922419866:loc-149&bidmatchtype=be&extensionid=&msclkid=11b0fcc8d4a0175ca9e097d06d83fce2&utm_term=coursera&utm_content=b2c_apac_x_coursera_cx_bau_bg_s2_x_x_br-ex_x_hyb_x_x_courseraplus_x/⁠", visit:"00:28:00", bounce:28.4, growth:1.2},
+     {name:"edX",    cat:"IT Learning & Education", reg:["Asia","Europe","Americas"],        url:"https://www.edx.org⁠",  visit:"00:24:50", bounce:23.6, growth:3.8},
+     {name:"Codecademy",         cat:"IT Learning & Education",     reg:["Asia","Americas"],            url:"https://www.codecademy.com⁠",           visit:"00:19:00", bounce:38.2, growth:9.7},
+     {name:"Cisco Networking Academy",         cat:"IT Learning & Education",     reg:["Asia","Europe"],            url:"https://www.netacad.com⁠",           visit:"00:1700", bounce:38.2, growth:9.7},
+    {name:"Microsoft Learn",         cat:"IT Learning & Education",     reg:["Asia","Europe","Americas"],            url:"https://learn.microsoft.com⁠",           visit:"00:12:00", bounce:38.2, growth:9.7},  
+         
+    //4 - TECHNOLOGY NEWS & INFORMATION
+
+     {name:"TechCrunch", cat:"Technology News & Information", reg:["Europe","Americas"], url:"https://techcrunch.com", visit:"00:20:00", bounce:28.4, growth:1.2},
+     {name:"The Verge",    cat:"Technology News & Information", reg:["Europe","Americas"],        url:"https://www.theverge.com⁠",  visit:"00:18:50", bounce:23.6, growth:3.8},
+     {name:"WIRED",         cat:"Technology News & Information",     reg:["Asia","Europe","Americas"],            url:"https://www.wired.com/",           visit:"00:12:00", bounce:38.2, growth:9.7},
+     {name:"CNET",         cat:"Technology News & Information",     reg:["Asia","Americas"],            url:"https://www.cnet.com",           visit:"00:12:00", bounce:38.2, growth:9.7},
+     {name:"Ars Technica",         cat:"Technology News & Information",     reg:["Americas","Europe"],            url:"https://arstechnica.com⁠",           visit:"00:12:00", bounce:38.2, growth:9.7},  
+
+  //5 CATEGORY NAME
+
+     {name:"Cool Math Games", cat:"Entertainment", reg:["Asia","Europe","Americas"], url:"https://www3w.coolmathgames.com", visit:"00:35:00", bounce:28.4, growth:1.2},
+     {name:"Bored Button",    cat:"Entertainment", reg:["Europe","Americas"],        url:"https://www.boredbutton.com",  visit:"00:28:50", bounce:23.6, growth:3.8},
+    {name:"Auto Draw",         cat:"Entertainment",     reg:["Asia","Europe"],            url:"https://www.autodraw.com",           visit:"00:26:00", bounce:38.2, growth:9.7},
+     {name:"ASCII Flow",         cat:"Entertainment",     reg:["Asia","Europe"],            url:"https://asciiflow.com/#/",           visit:"00:22:00", bounce:38.2, growth:9.7},
+    {name:"Calculator Soup",         cat:"Entertainment",     reg:["Asia","Europe"],            url:"https://www.calculatorsoup.com/",           visit:"00:19:00", bounce:38.2, growth:9.7},  
+
+
+  ];
+
+
+
+
+
+
+
+
+
+
+  
+
+  const $ = id => document.getElementById(id);
+
+  function filtered() {
+    const cat = $("cat").value, reg = $("reg").value;
+    return SITES.filter(s => (cat === "all" || s.cat === cat) && (reg === "all" || s.reg.includes(reg)));
+  }
+
+  const link = s => `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`;
+
+  function render() {
+    const list = filtered();
+
+    $("rank-body").innerHTML = list.map((s, i) =>
+      `<tr><td>${i + 1}</td><td>${link(s)}</td><td>${s.cat}</td><td>${s.visit}</td><td>${s.bounce.toFixed(1)}%</td></tr>`
+    ).join("") || `<tr><td colspan="5">No sites match these filters.</td></tr>`;
+
+    $("trend-body").innerHTML = [...list].sort((a, b) => b.growth - a.growth).map(s =>
+      `<tr><td>${link(s)}</td><td>${s.cat}</td><td>${s.growth >= 0 ? "+" : ""}${s.growth.toFixed(1)}%</td></tr>`
+    ).join("") || `<tr><td colspan="3">No sites match these filters.</td></tr>`;
+
+    const groups = {};
+    list.forEach(s => (groups[s.cat] = groups[s.cat] || []).push(s));
+    $("compare-body").innerHTML = Object.entries(groups).map(([cat, arr]) =>
+      `<tr><td>${cat}</td><td>${arr.length}</td><td>${(arr.reduce((t, s) => t + s.bounce, 0) / arr.length).toFixed(1)}%</td></tr>`
+    ).join("") || `<tr><td colspan="3">No sites match these filters.</td></tr>`;
+  }
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.hidden = true);
+      tab.classList.add("active");
+      $(tab.dataset.tab).hidden = false;
+    };
+  });
+
+  $("cat").onchange = render;
+  $("reg").onchange = render;
+  render();
+  </script>
+
+  
+      
+
+      </body>
+      </html>
